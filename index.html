@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReplyWise – AI receptionist for WhatsApp, Instagram, website and calls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F8F5; --surface:#FFFFFF; --ink:#12302D; --muted:#4E6663; --line:#D9E2DD;
+  --brand:#0F5C4F; --brand-ink:#FFFFFF; --accent:#F2B33D; --accent-ink:#2A1E00;
+  --bubble-in:#FFFFFF; --bubble-out:#D8F5C9; --chat-bg:#E9EFE6;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1B19; --surface:#152826; --ink:#EAF3EF; --muted:#9DB5AF; --line:#264240;
+    --brand:#2FB58F; --brand-ink:#06201A; --accent:#F2B33D; --accent-ink:#2A1E00;
+    --bubble-in:#1E3330; --bubble-out:#1F5A3F; --chat-bg:#10231F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1B19; --surface:#152826; --ink:#EAF3EF; --muted:#9DB5AF; --line:#264240;
+  --brand:#2FB58F; --brand-ink:#06201A; --accent:#F2B33D; --accent-ink:#2A1E00;
+  --bubble-in:#1E3330; --bubble-out:#1F5A3F; --chat-bg:#10231F; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Inter","Noto Sans Tamil",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Noto Sans Tamil",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+p{margin:0}
+.btn{display:inline-block;padding:14px 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--brand);color:var(--brand-ink);border:2px solid var(--brand)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover{filter:brightness(1.08)}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo span{color:var(--brand)}
+nav{display:flex;gap:22px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+nav .btn{padding:9px 16px;color:var(--brand-ink)}
+@media(max-width:720px){nav a:not(.btn){display:none}}
+
+.hero{position:relative;overflow:hidden;padding:56px 0 72px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.22;pointer-events:none}
+.hero::before{width:340px;height:340px;background:var(--accent);top:-80px;right:-60px;animation:drift 14s ease-in-out infinite}
+.hero::after{width:300px;height:300px;background:var(--brand);bottom:-100px;left:-80px;animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,30px)}}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.hero p.lead{font-size:19px;color:var(--muted);margin:20px 0 28px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;margin-top:16px;color:var(--muted);font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.phone{background:var(--chat-bg);border:1px solid var(--line);border-radius:28px;overflow:hidden;max-width:380px;margin:0 auto;width:100%;box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.phone-top{background:var(--brand);color:var(--brand-ink);padding:14px 18px;font-weight:600;display:flex;justify-content:space-between;font-size:15px}
+.phone-top em{font-style:normal;opacity:.85;font-weight:400;font-size:13px}
+.chat{padding:16px 14px;display:flex;flex-direction:column;gap:9px;min-height:380px}
+.msg{max-width:84%;padding:9px 13px;border-radius:14px;font-size:15px;line-height:1.45;transition:opacity .4s,transform .4s}
+.js .msg{opacity:0;transform:translateY(8px) scale(.97)}
+.js .msg.show{opacity:1;transform:none}
+.dots{display:inline-flex;gap:4px;padding:5px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:bounce 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.msg.in{background:var(--bubble-in);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.out{background:var(--bubble-out);align-self:flex-end;border-bottom-right-radius:4px}
+.msg time{display:block;font-size:11px;color:var(--muted);margin-top:2px;text-align:right}
+/* extra motion */
+.phone{animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(24px);animation:word .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes word{to{opacity:1;transform:none}}
+.btn{transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.btn:active{transform:translateY(0)}
+.cta .btn:not(.alt){animation:ring 2.6s 2.5s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(47,181,143,.55)}70%,100%{box-shadow:0 0 0 16px rgba(47,181,143,0)}}
+.plan{transition:transform .25s,box-shadow .25s}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 34px -22px rgba(0,0,0,.45)}
+.chips span{transition:transform .2s,background .2s,color .2s}
+.chips span:hover{transform:translateY(-3px);background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.badge{animation:wiggle 3s 1s infinite}
+@keyframes wiggle{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-4deg)}96%{transform:rotate(4deg)}}
+.steps{background:linear-gradient(var(--brand),var(--brand)) top left/0 2px no-repeat;transition:background-size 1.2s ease}
+.steps.on{background-size:100% 2px}
+header{transition:box-shadow .3s}
+header.stuck{box-shadow:0 6px 20px -14px rgba(0,0,0,.5)}
+.js .rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.on{opacity:1;transform:none}
+.stat-band strong{display:inline-block}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--accent);transition:width .1s linear}
+.chips.channels span{transition:transform .2s,background .3s,color .3s,border-color .3s}
+.chips.channels span.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);transform:scale(1.07)}
+.phone-top span,.phone-top em{transition:opacity .3s}
+.final .btn{position:relative;overflow:hidden}
+.final .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.5s 1s infinite}
+@keyframes shine{0%{left:-60%}40%,100%{left:130%}}
+.logo{display:inline-block;transition:transform .25s}
+.logo:hover{transform:rotate(-3deg) scale(1.05)}
+/* Wise assistant */
+.jv-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:70px;height:70px;border-radius:50%;border:0;padding:0;background:#07121A;cursor:pointer;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);display:grid;place-items:center;animation:ring 2.6s 3s infinite}
+.orb{position:relative;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9fbff,#5CE1E6 40%,#0E7C8A 80%);box-shadow:0 0 18px rgba(92,225,230,.7);animation:orb 3s ease-in-out infinite}
+.orb::before,.orb::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid #5CE1E6;border-top-color:transparent;border-bottom-color:transparent;animation:spin 3s linear infinite}
+.orb::after{inset:-12px;border-width:1px;animation-duration:5s;animation-direction:reverse;opacity:.6}
+@keyframes orb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jv{position:fixed;right:18px;bottom:calc(98px + env(safe-area-inset-bottom,0px));z-index:40;width:min(380px,calc(100vw - 36px));max-height:min(560px,calc(100% - 140px));display:flex;flex-direction:column;background:#07121A;color:#D8F3F5;border:1px solid #1B4650;border-radius:20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.7);overflow:hidden;transform-origin:bottom right;animation:pop .3s ease}
+.jv[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.jv .orb{width:30px;height:30px;flex:none}.jv .orb::before{inset:-5px}.jv .orb::after{inset:-9px}
+.jv[data-state=listening] .orb{animation-duration:.7s}
+.jv[data-state=thinking] .orb::before{animation-duration:.8s}
+.jv[data-state=speaking] .orb{animation:orb .45s ease-in-out infinite}
+.jv-h{display:flex;align-items:center;gap:16px;padding:14px 16px;border-bottom:1px solid #1B4650;background:linear-gradient(90deg,#0B2A33,#07121A)}
+.jv-h div{flex:1}.jv-h b{font:700 17px "Bricolage Grotesque",sans-serif;display:block;line-height:1.1}
+.jv-h small{font-size:12px;color:#5CE1E6}
+.jv-h button{background:none;border:0;color:#9CC9CF;font-size:18px;cursor:pointer;padding:6px}
+.jv-log{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:8px;flex:1;min-height:180px}
+.jv-m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:15px;line-height:1.45;white-space:pre-wrap}
+.jv-m.bot{background:#0F2A33;border:1px solid #1B4650;align-self:flex-start}
+.jv-m.me{background:#5CE1E6;color:#04222A;align-self:flex-end}
+.jv-q{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 10px}
+.jv-q button{background:transparent;border:1px solid #1B4650;color:#BFE9EE;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.jv-q button:hover{background:#0F2A33}
+.jv-f{display:flex;gap:8px;padding:12px;border-top:1px solid #1B4650}
+.jv-f input{flex:1;min-width:0;background:#0B1F27;border:1px solid #1B4650;color:#D8F3F5;border-radius:999px;padding:10px 14px;font:inherit;font-size:16px}
+.jv-f button{width:42px;height:42px;border-radius:50%;border:0;background:#5CE1E6;color:#04222A;cursor:pointer;font-size:17px;flex:none}
+.jv-f button[hidden]{display:none}
+.jv-f #jvMic.on{background:#F2B33D;animation:jvr 1.2s infinite}
+@keyframes jvr{0%{box-shadow:0 0 0 0 rgba(242,179,61,.6)}100%{box-shadow:0 0 0 14px rgba(242,179,61,0)}}
+details summary{transition:color .2s}
+details[open] summary{color:var(--brand)}
+details[open] p{animation:open .35s ease}
+@keyframes open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .msg,.js .rv,.hero h1 .w{opacity:1!important;transform:none!important}html{scroll-behavior:auto}}
+
+.stat-band{background:var(--brand);color:var(--brand-ink)}
+.stat-band .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:36px;padding-bottom:36px}
+.stat-band strong{display:block;font:800 34px "Bricolage Grotesque",sans-serif}
+.stat-band span{font-size:15px;opacity:.92}
+@media(max-width:720px){.stat-band .wrap{grid-template-columns:1fr}}
+
+h2{font-size:clamp(28px,4vw,40px);font-weight:700;max-width:18em}
+.sub{color:var(--muted);margin-top:14px;max-width:36em}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-top:2px solid var(--ink)}
+.step{padding:24px 24px 8px 0}
+.step+.step{padding-left:24px;border-left:1px solid var(--line)}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.step,.step+.step{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}}
+
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;margin-top:36px;padding:0;list-style:none}
+.feat li{padding:16px 0;border-bottom:1px solid var(--line)}
+.feat b{display:block;font-weight:600}
+.feat span{color:var(--muted);font-size:16px}
+@media(max-width:720px){.feat{grid-template-columns:1fr}}
+
+.who{background:var(--surface);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.plan.pick{border:2px solid var(--brand)}
+.plan h3{font-size:22px}
+.price{font:800 36px "Bricolage Grotesque",sans-serif;margin:14px 0 2px}
+.price small{font:500 15px "Inter",sans-serif;color:var(--muted)}
+.setup{color:var(--muted);font-size:14px;margin-bottom:18px}
+.plan ul{margin:0 0 24px;padding-left:20px;color:var(--muted);font-size:16px;flex:1}
+.plan li{margin-bottom:6px}
+.badge{align-self:flex-start;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;padding:3px 11px;border-radius:999px;margin-bottom:10px}
+@media(max-width:860px){.plans{grid-template-columns:1fr}}
+.note{margin-top:18px;color:var(--muted);font-size:14px}
+.trial{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:36px;padding:26px 30px;border-radius:18px;background:var(--accent);color:var(--accent-ink)}
+.trial h3{font-size:26px;margin-bottom:6px}
+.trial p{max-width:34em;font-size:16px}
+.trial ul{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;padding:0;margin:12px 0 0;font-weight:600;font-size:15px}
+.trial li::before{content:"✓ "}
+.trial .btn{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff;white-space:nowrap}
+.trial+.plans{margin-top:20px}
+.asst{background:var(--surface);border-block:1px solid var(--line)}
+.asst .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+@media(max-width:860px){.asst .wrap{grid-template-columns:1fr}}
+.asst ul{list-style:none;padding:0;margin:26px 0 0}
+.asst li{padding:14px 0;border-bottom:1px solid var(--line)}
+.asst li b{display:block;font-weight:600}.asst li span{color:var(--muted);font-size:16px}
+.ap{margin-top:26px;padding:22px 24px;border-radius:16px;border:2px solid var(--brand);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.cmds{background:#07121A;color:#D8F3F5;border:1px solid #1B4650;border-radius:22px;padding:24px;box-shadow:0 24px 50px -28px rgba(0,0,0,.6)}
+.wave{display:flex;gap:5px;align-items:center;height:36px;margin-bottom:18px}
+.wave i{width:5px;height:6px;background:#5CE1E6;border-radius:3px;animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.45s}.wave i:nth-child(5n){animation-delay:.7s}
+@keyframes wv{0%,100%{height:6px}50%{height:30px}}
+.cmd{margin-bottom:18px}.cmd:last-child{margin-bottom:0}
+.cmd small{display:block;color:#5CE1E6;font-size:12px;margin:0 0 3px}
+.cmd p{font-size:15px;line-height:1.45}
+.cmd .you{background:#5CE1E6;color:#04222A;display:inline-block;padding:8px 12px;border-radius:12px;margin-bottom:8px}
+.cmd .wz{background:#0F2A33;border:1px solid #1B4650;padding:9px 12px;border-radius:12px}
+
+details{border-bottom:1px solid var(--line);padding:18px 0;max-width:760px}
+summary{font-weight:600;cursor:pointer;font-size:18px}
+details p{color:var(--muted);margin-top:10px}
+
+.final{background:var(--ink);color:var(--bg);text-align:left}
+.final h2{color:var(--bg)}
+.final p{color:var(--bg);opacity:.8;margin:14px 0 26px;max-width:32em}
+.final .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Reply<span>Wise</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#assistant">Owner assistant</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Get a free demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Every customer message answered, even at 11 pm.</h1>
+      <p class="lead">ReplyWise is an AI receptionist that works wherever your customers reach you: WhatsApp, Instagram, your website and phone calls. It answers questions, books appointments and follows up with people who went quiet, in English and தமிழ்.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20free%20pilot" target="_blank" rel="noopener">Start a 2-week free pilot</a>
+        <a class="btn alt" href="#how">See how it works</a>
+      </div>
+      <div class="chips channels" style="margin-top:22px" aria-label="Channels we cover"><span>WhatsApp</span><span>Instagram DMs</span><span>Website chat</span><span>Phone calls</span></div>
+      <small>Set up in about a week. No new app for you or your customers.</small>
+    </div>
+    <div class="phone" role="img" aria-label="Example WhatsApp chat where the assistant books a dental appointment at night">
+      <div class="phone-top"><span>Sri Murugan Dental Clinic</span><em>ReplyWise assistant</em></div>
+      <div class="chat">
+        <div class="msg in">Hi, root canal ku evlo aagum?<time>10:52 pm</time></div>
+        <div class="msg out">Vanakkam! A root canal starts at ₹3,500 depending on the tooth. The doctor confirms after a quick check-up. Would you like to book one?<time>10:52 pm</time></div>
+        <div class="msg in">Yes, tomorrow evening possible?<time>10:53 pm</time></div>
+        <div class="msg out">Tomorrow we have 5:00 pm and 6:30 pm free. Which suits you?<time>10:53 pm</time></div>
+        <div class="msg in">6:30 pm<time>10:54 pm</time></div>
+        <div class="msg out">Booked for 6:30 pm tomorrow. I’ll send a reminder in the morning. See you then!<time>10:54 pm</time></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stat-band">
+  <div class="wrap">
+    <div><strong>Under <span data-count="60">60</span> seconds</strong><span>to reply to a new enquiry, day or night</span></div>
+    <div><strong><span data-count="24">24</span> hours</strong><span>a day, including Sundays and festival days</span></div>
+    <div><strong>You stay in charge</strong><span>complaints and tricky questions go straight to you</span></div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>Up and running in three steps</h2>
+    <p class="sub">We do the setup. You only share what you already know about your business.</p>
+    <div class="steps">
+      <div class="step"><h3>1. Tell us your business</h3><p>Share your services, prices, timings, location and the questions customers ask most.</p></div>
+      <div class="step"><h3>2. We set up your assistant</h3><p>We connect it to your WhatsApp, Instagram, website or phone line and test it with you before it goes live.</p></div>
+      <div class="step"><h3>3. Watch bookings come in</h3><p>You get a simple weekly report: messages answered, appointments booked, enquiries recovered.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="who" id="what">
+  <div class="wrap">
+    <h2>What your assistant handles</h2>
+    <ul class="feat">
+      <li><b>Answers common questions</b><span>Prices, timings, location, services and offers.</span></li>
+      <li><b>Replies on WhatsApp and Instagram</b><span>One assistant for messages and DMs, so no enquiry is left unseen.</span></li>
+      <li><b>Chats on your website</b><span>A chat box that captures visitors who would otherwise leave.</span></li>
+      <li><b>Answers phone calls</b><span>Picks up missed or after-hours calls, takes details and sends you a summary.</span></li>
+      <li><b>Books appointments</b><span>Collects name, date and time, then confirms with the customer.</span></li>
+      <li><b>Sends reminders</b><span>Fewer no-shows, with a message before each visit.</span></li>
+      <li><b>Follows up</b><span>Nudges people who asked and never replied.</span></li>
+      <li><b>Speaks your customers’ language</b><span>English, தமிழ், Tanglish and Hindi.</span></li>
+      <li><b>Hands over to you</b><span>Complaints and special requests reach you right away.</span></li>
+    </ul>
+    <div class="chips" aria-label="Businesses we work with">
+      <span>Dental and general clinics</span><span>Salons and spas</span><span>Coaching centres</span><span>Real estate agents</span><span>Repair shops</span><span>Gyms and studios</span>
+    </div>
+  </div>
+</section>
+
+<section class="asst" id="assistant">
+  <div class="wrap">
+    <div>
+      <h2>Your own Jarvis for running the business</h2>
+      <p class="sub">Wise Assistant is a private AI assistant for you, the owner. Talk or type to it on WhatsApp and it handles the daily admin, so you can focus on customers.</p>
+      <ul>
+        <li><b>Morning briefing</b><span>Every day at 8 am: today’s appointments, pending follow-ups and unpaid invoices.</span></li>
+        <li><b>Voice commands</b><span>Send a voice note in Tamil or English and Wise does the task.</span></li>
+        <li><b>Reminders and follow-ups</b><span>Messages your customers for you and tells you who replied.</span></li>
+        <li><b>Reports on demand</b><span>Ask for this week’s enquiries, bookings or sales summary any time.</span></li>
+        <li><b>Drafts in seconds</b><span>Offers, social posts, quotations and replies, written in your style.</span></li>
+      </ul>
+      <div class="ap">
+        <div><div class="price" style="margin:0">₹3,500 <small>/ month</small></div><div class="setup" style="margin:0">₹7,500 one-time setup. Add it to any ReplyWise plan for ₹2,500 a month.</div></div>
+        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=I%27d%20like%20to%20buy%20Wise%20Assistant" target="_blank" rel="noopener">Get Wise Assistant</a>
+      </div>
+    </div>
+    <div class="cmds" role="img" aria-label="Example voice commands and replies from Wise Assistant">
+      <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cmd"><small>You, voice note</small><p class="you">Naalaiku evlo appointments irukku?</p><small>Wise</small><p class="wz">Tomorrow you have 7 appointments. The first is at 9:30 am and 2 are still unconfirmed. Shall I remind them?</p></div>
+      <div class="cmd"><small>You</small><p class="you">Yes, remind them.</p><small>Wise</small><p class="wz">Done. Reminders sent to 2 customers. I’ll tell you when they reply.</p></div>
+      <div class="cmd"><small>You</small><p class="you">Summarise this week.</p><small>Wise</small><p class="wz">42 enquiries, 29 bookings and 6 follow-ups pending. The most asked question was root canal pricing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Simple monthly pricing</h2>
+    <p class="sub">One-time setup, then a flat monthly fee. Cancel any time.</p>
+    <div class="trial">
+      <div>
+        <h3>Try it free for 14 days</h3>
+        <p>See it work with your real customers before you pay anything. If it doesn’t bring you enough enquiries and bookings, stop and owe nothing.</p>
+        <ul><li>No setup fee</li><li>No card needed</li><li>Up to 200 conversations</li><li>One channel of your choice</li></ul>
+      </div>
+      <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20the%2014-day%20free%20trial" target="_blank" rel="noopener">Start my free trial</a>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">₹2,000 <small>/ month</small></div>
+        <div class="setup">₹5,000 one-time setup</div>
+        <ul><li>Answers FAQs on one channel (WhatsApp or Instagram)</li><li>Up to 500 conversations a month</li><li>One language</li><li>Monthly report</li></ul>
+        <a class="btn alt" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Starter%20plan" target="_blank" rel="noopener">Choose Starter</a>
+      </div>
+      <div class="plan pick">
+        <span class="badge">Most popular</span>
+        <h3>Growth</h3>
+        <div class="price">₹4,500 <small>/ month</small></div>
+        <div class="setup">₹10,000 one-time setup</div>
+        <ul><li>Everything in Starter</li><li>Appointment booking and reminders</li><li>Follow-ups for unanswered enquiries</li><li>WhatsApp plus Instagram DMs</li><li>Up to 2,000 conversations a month</li><li>English plus தமிழ் or Hindi</li><li>Weekly report</li></ul>
+        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Growth%20plan" target="_blank" rel="noopener">Choose Growth</a>
+      </div>
+      <div class="plan">
+        <h3>Pro</h3>
+        <div class="price">₹8,000 <small>/ month</small></div>
+        <div class="setup">₹15,000 one-time setup</div>
+        <ul><li>Everything in Growth</li><li>All channels: WhatsApp, Instagram, website chat and AI phone calls</li><li>Multiple branches or staff</li><li>Unlimited conversations</li><li>Monthly strategy call</li></ul>
+        <a class="btn alt" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Pro%20plan" target="_blank" rel="noopener">Choose Pro</a>
+      </div>
+    </div>
+    <p class="note">WhatsApp’s own message charges, if any, are billed at cost. Prices exclude GST.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Questions owners ask us</h2>
+    <div style="margin-top:28px">
+      <details><summary>How does the free trial work?</summary><p>You get 14 days free on one channel, with up to 200 conversations. We set up your assistant at no cost. At the end, you choose a paid plan or simply stop. There is nothing to cancel and no card to remove.</p></details>
+      <details><summary>Will customers know they are talking to AI?</summary><p>Yes. We introduce the assistant as your clinic’s or shop’s virtual assistant. It is friendly, short and clear, and customers can ask for a person at any time.</p></details>
+      <details><summary>What if it doesn’t know the answer?</summary><p>It tells the customer you will get back to them and alerts you on WhatsApp. It never makes up prices or promises.</p></details>
+      <details><summary>Which channels do you support?</summary><p>WhatsApp, Instagram messages, a chat box for your website, and phone calls. You can start with one and add others later. Every channel uses the same business details, so answers stay consistent.</p></details>
+      <details><summary>Do I need to change my WhatsApp number?</summary><p>No. We connect your existing business number through WhatsApp Business, following WhatsApp’s rules so your number stays safe.</p></details>
+      <details><summary>How is the free pilot different from the paid plan?</summary><p>The pilot runs for two weeks with your real customers. If you don’t see enough bookings and saved time, you stop and owe nothing.</p></details>
+      <details><summary>Who can see my customers’ data?</summary><p>Only you and our setup team. We don’t sell or share customer details, and you can ask us to delete them at any time.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Find out how many enquiries you’re missing</h2>
+    <p>Message us on WhatsApp. We’ll build a demo assistant with your business details, free, on the channel your customers use most.</p>
+    <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 ReplyWise. Tamil Nadu, India.</span>
+    <span>hello@replywise.example</span>
+  </div>
+</footer>
+<script>
+(function(){
+var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+root.classList.add('js');
+/* headline words */
+var h=document.querySelector('.hero h1');
+if(h&&!reduce){var t=h.textContent.trim().split(' ');h.innerHTML=t.map(function(w,i){return '<span class="w" style="animation-delay:'+(i*0.09)+'s">'+w+'</span>'}).join(' ')}
+/* chat replay with typing dots */
+var chat=document.querySelector('.chat'),msgs=[].slice.call(chat.children),store=msgs.map(function(m){return m.innerHTML});
+var dots='<span class="dots"><i></i><i></i><i></i></span>';
+var scen=[
+ {n:'Sri Murugan Dental Clinic',c:'WhatsApp',chip:0,m:[['Hi, root canal ku evlo aagum?','10:52 pm'],['Vanakkam! A root canal starts at ₹3,500 depending on the tooth. The doctor confirms after a quick check-up. Would you like to book one?','10:52 pm'],['Yes, tomorrow evening possible?','10:53 pm'],['Tomorrow we have 5:00 pm and 6:30 pm free. Which suits you?','10:53 pm'],['6:30 pm','10:54 pm'],['Booked for 6:30 pm tomorrow. I’ll send a reminder in the morning. See you then!','10:54 pm']]},
+ {n:'Glow Beauty Studio',c:'Instagram DM',chip:1,m:[['Bridal makeup price? Wedding on 14th Feb','9:15 pm'],['Congratulations! 🎉 Bridal makeup starts at ₹8,000 with a free trial session. Shall I check if the 14th is open?','9:15 pm'],['Yes please','9:16 pm'],['The 14th is open. Share your name and number and I’ll hold the date for you.','9:16 pm'],['Priya, 98XXXXXX10','9:17 pm'],['Thank you, Priya! Date held. Our team will call you tomorrow to confirm.','9:17 pm']]},
+ {n:'Anand Repair Centre',c:'Phone call',chip:3,m:[['My AC stopped cooling. Can someone come today?','4:02 pm'],['Sorry about that. I can book a technician between 4 and 6 pm today. What’s your area?','4:02 pm'],['Attayampatti','4:03 pm'],['We cover that area. The visit charge is ₹300. Shall I confirm 4 to 6 pm?','4:03 pm'],['Yes, confirm','4:03 pm'],['Confirmed. A technician will call you before arriving, and I’ve sent the details by SMS.','4:04 pm']]}
+];
+var si=-1,ptop=document.querySelector('.phone-top'),chipEls=[].slice.call(document.querySelectorAll('.channels span'));
+function next(){si=(si+1)%scen.length;var s=scen[si];ptop.children[0].textContent=s.n;ptop.children[1].textContent=s.c+' · ReplyWise assistant';chipEls.forEach(function(c,i){c.classList.toggle('active',i===s.chip)});s.m.forEach(function(x,i){store[i]=x[0]+'<time>'+x[1]+'</time>';msgs[i].innerHTML=store[i]})}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+async function play(){
+  for(;;){
+    msgs.forEach(function(m){m.classList.remove('show')});await wait(500);next();
+    await wait(700);
+    for(var i=0;i<msgs.length;i++){
+      var m=msgs[i],out=m.classList.contains('out');
+      if(out){m.innerHTML=dots}
+      m.classList.add('show');
+      await wait(out?1100:700);
+      m.innerHTML=store[i];
+      await wait(600);
+    }
+    await wait(4500);
+  }
+}
+if(reduce){msgs.forEach(function(m){m.classList.add('show')})}else{play()}
+/* scroll reveal */
+var sel='section h2,.sub,.step,.cmd,.ap,.asst li,.feat li,.chips span,.plan,details,.final p,.final .btn,.note';
+var els=[].slice.call(document.querySelectorAll(sel));
+els.forEach(function(e){e.classList.add('rv');var sibs=[].slice.call(e.parentNode.children).filter(function(c){return c.classList.contains('rv')||c.matches(sel)});e.style.transitionDelay=Math.min(sibs.indexOf(e),6)*0.08+'s'});
+var steps=document.querySelector('.steps');
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});if(steps)io.observe(steps);
+}else{els.forEach(function(e){e.classList.add('on')});if(steps)steps.classList.add('on')}
+/* header shadow */
+var hd=document.querySelector('header');
+addEventListener('scroll',function(){hd.classList.toggle('stuck',scrollY>10)},{passive:true});
+var prog=document.createElement('div');prog.className='progress';hd.appendChild(prog);
+addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+var cs=[].slice.call(document.querySelectorAll('[data-count]'));
+function count(el){var to=+el.dataset.count,t0=performance.now();(function f(t){var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+if('IntersectionObserver' in window&&!reduce){var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})},{threshold:.6});cs.forEach(function(c){c.textContent='0';co.observe(c)})}
+})();
+</script>
+<button class="jv-fab" id="jvOpen" aria-label="Open the Wise assistant" aria-expanded="false"><span class="orb"></span></button>
+<div class="jv" id="jv" data-state="idle" role="dialog" aria-label="Wise, the ReplyWise assistant" hidden>
+  <div class="jv-h"><span class="orb"></span><div><b>Wise</b><small id="jvState">Online</small></div><button id="jvSnd" aria-label="Turn voice replies off" title="Voice replies">🔊</button><button id="jvX" aria-label="Close">✕</button></div>
+  <div class="jv-log" id="jvLog" aria-live="polite"></div>
+  <div class="jv-q"><button>What does it cost?</button><button>How does the free trial work?</button><button>Which channels do you cover?</button></div>
+  <div class="jv-f"><input id="jvIn" type="text" placeholder="Ask me anything or tap the mic" aria-label="Message" autocomplete="off"><button id="jvMic" aria-label="Speak to Wise" title="Speak">🎤</button><button id="jvGo" aria-label="Send">➤</button></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fab=$('jvOpen'),box=$('jv'),log=$('jvLog'),inp=$('jvIn'),mic=$('jvMic'),snd=$('jvSnd'),st=$('jvState');
+var speakOn=true,busy=false,hist=[],sample=null,dict=null,ready=false;
+var KB='You are Wise, the friendly voice assistant on the ReplyWise website. ReplyWise sells an AI receptionist for local businesses in India (clinics, salons, coaching centres, real estate agents, repair shops, gyms). It answers customer messages and calls on WhatsApp, Instagram DMs, website chat and phone calls, books appointments, sends reminders and follows up on unanswered enquiries, in English, Tamil, Tanglish and Hindi. Complaints and complex requests are handed to the owner. Setup takes about a week. Free trial: 14 days, no setup fee, no card, up to 200 conversations, one channel. Plans: Starter ₹2,000 per month plus ₹5,000 setup (one channel, 500 conversations); Growth ₹4,500 per month plus ₹10,000 setup (WhatsApp and Instagram, booking, reminders, follow-ups, 2,000 conversations, weekly report); Pro ₹8,000 per month plus ₹15,000 setup (all channels including AI phone calls, multiple branches, unlimited conversations, monthly strategy call). Prices exclude GST. Wise Assistant is a separate paid service: a private AI assistant for the business owner that works through WhatsApp voice notes or text, sends a morning briefing, reminds and follows up with customers, gives reports on demand and drafts offers, posts and quotations. It costs ₹3,500 per month plus ₹7,500 setup, or ₹2,500 per month as an add-on to any ReplyWise plan. Rules: answer in under 60 words, plain text with no markdown, reply in the customer\'s language (English, Tamil or Tanglish), never invent facts, and if unsure tell them to message the team on WhatsApp. If they want a demo or trial, point them to the Start my free trial button.';
+var local=[[/free|trial|pilot/i,'You can try ReplyWise free for 14 days: no setup fee, no card, up to 200 conversations on one channel. Tap Start my free trial on this page.'],[/price|cost|plan|fee|rate|rs|₹/i,'Starter is ₹2,000 a month, Growth ₹4,500 and Pro ₹8,000, plus a one-time setup fee of ₹5,000, ₹10,000 or ₹15,000. Prices exclude GST.'],[/channel|instagram|whatsapp|call|website|phone/i,'We cover WhatsApp, Instagram DMs, website chat and phone calls. You can start with one and add more later.'],[/language|tamil|hindi|english/i,'The assistant replies in English, தமிழ், Tanglish and Hindi.']];
+function setState(s,t){box.dataset.state=s;st.textContent=t}
+function add(role,text){var d=document.createElement('div');d.className='jv-m '+role;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function speak(t){if(!speakOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.onstart=function(){setState('speaking','Speaking')};u.onend=function(){setState('idle','Online')};speechSynthesis.speak(u)}catch(e){}}
+function localAnswer(q){for(var i=0;i<local.length;i++)if(local[i][0].test(q))return local[i][1];return 'I can help with pricing, channels, languages and the free trial. For anything else, message us on WhatsApp and the team will reply.'}
+async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;inp.value='';add('me',q);hist.push('Customer: '+q);var b=add('bot','…');setState('thinking','Thinking');var ans='';
+  try{if(!sample)throw 0;var r=await sample(KB+'\n\nConversation so far:\n'+hist.slice(-8).join('\n')+'\nWise:',{cache:false,modelTier:'quick',onText:function(o){b.textContent=o.text;log.scrollTop=log.scrollHeight}});ans=(r.text||'').trim()}catch(e){ans=''}
+  if(!ans)ans=localAnswer(q);b.textContent=ans;hist.push('Wise: '+ans);setState('idle','Online');speak(ans);busy=false}
+async function init(){if(ready)return;ready=true;
+  if(window.claude&&window.claude.use){try{sample=await claude.use('sample')}catch(e){}try{dict=await claude.use('dictation')}catch(e){}}
+  if(dict){dict.onPartial(function(o){inp.value=o.text});dict.onFinal(function(o){ask(o.text)});dict.onState(function(o){var on=o.state==='listening';mic.classList.toggle('on',on);if(on)setState('listening','Listening…');else if(!busy)setState('idle','Online')})}else{mic.hidden=true}
+}
+function toggle(open){var show=open===undefined?box.hidden:open;box.hidden=!show;fab.setAttribute('aria-expanded',show);if(show){init();if(!log.children.length)add('bot','Hi, I’m Wise, ReplyWise’s assistant. Ask me about pricing, channels or the free trial. You can type, or tap the mic and talk to me.');inp.focus()}else if('speechSynthesis' in window){speechSynthesis.cancel()}}
+fab.onclick=function(){toggle()};$('jvX').onclick=function(){toggle(false)};
+$('jvGo').onclick=function(){ask(inp.value)};
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask(inp.value)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)toggle(false)});
+document.querySelectorAll('.jv-q button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
+snd.onclick=function(){speakOn=!speakOn;snd.textContent=speakOn?'🔊':'🔇';snd.setAttribute('aria-label',speakOn?'Turn voice replies off':'Turn voice replies on');if(!speakOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
+mic.onclick=function(){if(!dict)return;if(mic.classList.contains('on')){dict.stop()}else{if('speechSynthesis' in window)speechSynthesis.cancel();dict.start().catch(function(){})}};
+})();
+</script>
+</body>
+</html>
