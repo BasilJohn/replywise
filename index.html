@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ReplyWise – AI receptionist for WhatsApp, Instagram, website and calls</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22 width=%22512%22 height=%22512%22 role=%22img%22 aria-label=%22ReplyWise icon%22%3E%3Ctitle%3EReplyWise%3C/title%3E%3Crect width=%22512%22 height=%22512%22 rx=%22112%22 fill=%22%230F5C4F%22/%3E%3Crect x=%22116.00%22 y=%22120.00%22 width=%22276.00%22 height=%22228.00%22 rx=%2272.00%22 fill=%22%23FFFFFF%22/%3E%3Cpolygon points=%22164.00%2C312.00 140.00%2C396.00 248.00%2C336.00%22 fill=%22%23FFFFFF%22/%3E%3Crect x=%22170.00%22 y=%22207.00%22 width=%2224.00%22 height=%2254.00%22 rx=%2212.00%22 fill=%22%230F5C4F%22/%3E%3Crect x=%22206.00%22 y=%22183.00%22 width=%2224.00%22 height=%22102.00%22 rx=%2212.00%22 fill=%22%230F5C4F%22/%3E%3Crect x=%22242.00%22 y=%22159.00%22 width=%2224.00%22 height=%22150.00%22 rx=%2212.00%22 fill=%22%230F5C4F%22/%3E%3Crect x=%22278.00%22 y=%22189.00%22 width=%2224.00%22 height=%2290.00%22 rx=%2212.00%22 fill=%22%230F5C4F%22/%3E%3Crect x=%22314.00%22 y=%22213.00%22 width=%2224.00%22 height=%2242.00%22 rx=%2212.00%22 fill=%22%230F5C4F%22/%3E%3Ccircle cx=%22374.00%22 cy=%22138.00%22 r=%2233.00%22 fill=%22%23F2B33D%22/%3E%3C/svg%3E">
+<meta name="description" content="ReplyWise is an AI receptionist for local businesses in India. It answers WhatsApp, Instagram, website and phone enquiries, books appointments and follows up, in English and Tamil. Try it free for 14 days.">
+<meta name="theme-color" content="#0F5C4F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ReplyWise – AI receptionist for local businesses">
+<meta property="og:description" content="Never miss a customer enquiry again. Answers on WhatsApp, Instagram, your website and phone calls. Free for 14 days.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<script>
+/* ===== EDIT YOUR DETAILS HERE (only place you need to change) ===== */
+window.REPLYWISE={
+  whatsapp:"916380649492",   /* country code 91 + 10-digit number, no spaces or + */
+  email:""   /* optional: add your email here and it will appear in the footer */
+};
+/* ================================================================== */
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -219,19 +235,49 @@ details p{color:var(--muted);margin-top:10px}
 .final .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 footer{padding:28px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* more motion v3 */
+.logo,header nav>*{animation:drop .6s both}
+header nav>*:nth-child(2){animation-delay:.08s}header nav>*:nth-child(3){animation-delay:.16s}header nav>*:nth-child(4){animation-delay:.24s}header nav>*:nth-child(5){animation-delay:.32s}
+@keyframes drop{from{opacity:0;transform:translateY(-12px)}}
+.hero{--mx:70%;--my:30%;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(242,179,61,.2),transparent 60%)}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--surface);padding:16px 0}
+.ticker div{display:flex;width:max-content;animation:tick 30s linear infinite;font:700 21px "Bricolage Grotesque",sans-serif;color:var(--muted)}
+.ticker span{white-space:nowrap;padding-right:44px}
+.ticker span::after{content:"\2726";margin-left:44px;color:var(--accent)}
+.ticker:hover div{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stat-band{position:relative;overflow:hidden}
+.stat-band .wrap{position:relative}
+.stat-band::before,.stat-band::after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08);animation:drift 12s ease-in-out infinite}
+.stat-band::before{left:-40px;top:-70px}.stat-band::after{right:8%;bottom:-90px;animation-delay:-5s}
+section h2{position:relative;padding-bottom:14px}
+section h2::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--accent);border-radius:2px;transition:width .8s .3s ease}
+section h2.on::after{width:64px}
+.plan.pick{animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(47,181,143,0)}50%{box-shadow:0 0 28px 2px rgba(47,181,143,.35)}}
+.jv-tip{position:fixed;right:98px;bottom:calc(36px + env(safe-area-inset-bottom,0px));z-index:40;background:#07121A;color:#D8F3F5;border:1px solid #1B4650;padding:9px 15px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transform:translateX(12px);transition:opacity .4s,transform .4s}
+.jv-tip.show{opacity:1;pointer-events:auto;cursor:pointer;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+.logo{display:inline-flex;align-items:center}
+.logo svg{height:38px;width:auto;display:block}
+.logo.sm svg{height:26px}
+.lg-light{display:inline-flex}.lg-dark{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lg-light{display:none}:root:not([data-theme="light"]) .lg-dark{display:inline-flex}}
+:root[data-theme="dark"] .lg-light{display:none}:root[data-theme="dark"] .lg-dark{display:inline-flex}
+.foot-brand{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="logo" href="#top">Reply<span>Wise</span></a>
+    <a class="logo" href="#top" aria-label="ReplyWise home"><span class="lg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 98" role="img" aria-label="ReplyWise"><rect x="4.00" y="5.00" width="92.00" height="76.00" rx="24.00" fill="#0F5C4F"/><polygon points="20.00,69.00 12.00,97.00 48.00,77.00" fill="#0F5C4F"/><rect x="22.00" y="34.00" width="8.00" height="18.00" rx="4.00" fill="#FFFFFF"/><rect x="34.00" y="26.00" width="8.00" height="34.00" rx="4.00" fill="#FFFFFF"/><rect x="46.00" y="18.00" width="8.00" height="50.00" rx="4.00" fill="#FFFFFF"/><rect x="58.00" y="28.00" width="8.00" height="30.00" rx="4.00" fill="#FFFFFF"/><rect x="70.00" y="36.00" width="8.00" height="14.00" rx="4.00" fill="#FFFFFF"/><circle cx="90.00" cy="11.00" r="11.00" fill="#F2B33D"/><path d="M149.82 69 139.45 50.19H136.54V69H124.4V19.16H144.78Q150.67 19.16 154.83 21.22Q158.98 23.28 161.04 26.86Q163.1 30.45 163.1 34.85Q163.1 39.82 160.29 43.72Q157.49 47.63 152.02 49.26L163.52 69ZM136.54 41.59H144.07Q147.41 41.59 149.07 39.96Q150.74 38.33 150.74 35.35Q150.74 32.51 149.07 30.87Q147.41 29.24 144.07 29.24H136.54Z M206.33 52.1H178.85Q179.13 55.79 181.23 57.75Q183.32 59.7 186.38 59.7Q190.92 59.7 192.69 55.87H205.62Q204.62 59.77 202.03 62.89Q199.44 66.02 195.53 67.79Q191.63 69.57 186.8 69.57Q180.98 69.57 176.44 67.08Q171.89 64.6 169.34 59.98Q166.78 55.37 166.78 49.19Q166.78 43.01 169.3 38.4Q171.82 33.78 176.37 31.3Q180.91 28.81 186.8 28.81Q192.55 28.81 197.03 31.23Q201.5 33.64 204.02 38.12Q206.54 42.59 206.54 48.55Q206.54 50.26 206.33 52.1ZM194.12 45.36Q194.12 42.23 191.99 40.39Q189.85 38.54 186.66 38.54Q183.61 38.54 181.51 40.32Q179.42 42.09 178.92 45.36Z M235.78 28.81Q240.68 28.81 244.66 31.3Q248.63 33.78 250.94 38.4Q253.25 43.01 253.25 49.12Q253.25 55.23 250.94 59.88Q248.63 64.53 244.66 67.05Q240.68 69.57 235.78 69.57Q231.66 69.57 228.51 67.86Q225.35 66.16 223.57 63.46V87.89H211.43V29.38H223.57V34.99Q225.35 32.22 228.47 30.52Q231.59 28.81 235.78 28.81ZM232.16 39.39Q228.54 39.39 226.02 42.02Q223.5 44.65 223.5 49.19Q223.5 53.73 226.02 56.36Q228.54 58.99 232.16 58.99Q235.78 58.99 238.34 56.33Q240.89 53.66 240.89 49.12Q240.89 44.58 238.37 41.98Q235.85 39.39 232.16 39.39Z M270.28 16.46V69H258.14V16.46Z M318.05 29.38 293.2 87.81H280.14L289.23 67.65L273.11 29.38H286.67L295.83 54.16L304.92 29.38Z" fill="#12302D"/><path d="M389.54 19.16 376.55 69H361.85L353.9 36.2L345.66 69H330.97L318.33 19.16H331.32L338.49 55.44L347.37 19.16H360.72L369.24 55.44L376.48 19.16Z M393.01 18.73Q393.01 15.89 395.04 14.01Q397.06 12.13 400.25 12.13Q403.38 12.13 405.4 14.01Q407.43 15.89 407.43 18.73Q407.43 21.5 405.4 23.38Q403.38 25.26 400.25 25.26Q397.06 25.26 395.04 23.38Q393.01 21.5 393.01 18.73ZM406.29 29.38V69H394.15V29.38Z M411.46 56.01H423.46Q423.68 58.07 425.38 59.34Q427.08 60.62 429.57 60.62Q431.84 60.62 433.08 59.73Q434.33 58.85 434.33 57.43Q434.33 55.72 432.55 54.91Q430.78 54.09 426.8 53.1Q422.54 52.1 419.7 51Q416.86 49.9 414.8 47.52Q412.74 45.14 412.74 41.1Q412.74 37.69 414.62 34.88Q416.5 32.08 420.16 30.45Q423.82 28.81 428.86 28.81Q436.31 28.81 440.61 32.51Q444.9 36.2 445.54 42.3H434.33Q434.04 40.25 432.51 39.04Q430.99 37.83 428.5 37.83Q426.37 37.83 425.24 38.65Q424.1 39.46 424.1 40.88Q424.1 42.59 425.91 43.44Q427.72 44.29 431.56 45.14Q435.96 46.28 438.73 47.38Q441.5 48.48 443.59 50.93Q445.69 53.38 445.76 57.5Q445.76 60.98 443.8 63.71Q441.85 66.44 438.19 68.01Q434.54 69.57 429.71 69.57Q424.53 69.57 420.48 67.79Q416.43 66.02 414.09 62.93Q411.75 59.84 411.46 56.01Z M488.84 52.1H461.37Q461.65 55.79 463.75 57.75Q465.84 59.7 468.89 59.7Q473.44 59.7 475.21 55.87H488.13Q487.14 59.77 484.55 62.89Q481.96 66.02 478.05 67.79Q474.15 69.57 469.32 69.57Q463.5 69.57 458.95 67.08Q454.41 64.6 451.85 59.98Q449.3 55.37 449.3 49.19Q449.3 43.01 451.82 38.4Q454.34 33.78 458.88 31.3Q463.43 28.81 469.32 28.81Q475.07 28.81 479.54 31.23Q484.02 33.64 486.54 38.12Q489.06 42.59 489.06 48.55Q489.06 50.26 488.84 52.1ZM476.63 45.36Q476.63 42.23 474.5 40.39Q472.37 38.54 469.18 38.54Q466.12 38.54 464.03 40.32Q461.94 42.09 461.44 45.36Z" fill="#0F5C4F"/></svg></span><span class="lg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 98" role="img" aria-label="ReplyWise"><rect x="4.00" y="5.00" width="92.00" height="76.00" rx="24.00" fill="#2FB58F"/><polygon points="20.00,69.00 12.00,97.00 48.00,77.00" fill="#2FB58F"/><rect x="22.00" y="34.00" width="8.00" height="18.00" rx="4.00" fill="#0D1B19"/><rect x="34.00" y="26.00" width="8.00" height="34.00" rx="4.00" fill="#0D1B19"/><rect x="46.00" y="18.00" width="8.00" height="50.00" rx="4.00" fill="#0D1B19"/><rect x="58.00" y="28.00" width="8.00" height="30.00" rx="4.00" fill="#0D1B19"/><rect x="70.00" y="36.00" width="8.00" height="14.00" rx="4.00" fill="#0D1B19"/><circle cx="90.00" cy="11.00" r="11.00" fill="#F2B33D"/><path d="M149.82 69 139.45 50.19H136.54V69H124.4V19.16H144.78Q150.67 19.16 154.83 21.22Q158.98 23.28 161.04 26.86Q163.1 30.45 163.1 34.85Q163.1 39.82 160.29 43.72Q157.49 47.63 152.02 49.26L163.52 69ZM136.54 41.59H144.07Q147.41 41.59 149.07 39.96Q150.74 38.33 150.74 35.35Q150.74 32.51 149.07 30.87Q147.41 29.24 144.07 29.24H136.54Z M206.33 52.1H178.85Q179.13 55.79 181.23 57.75Q183.32 59.7 186.38 59.7Q190.92 59.7 192.69 55.87H205.62Q204.62 59.77 202.03 62.89Q199.44 66.02 195.53 67.79Q191.63 69.57 186.8 69.57Q180.98 69.57 176.44 67.08Q171.89 64.6 169.34 59.98Q166.78 55.37 166.78 49.19Q166.78 43.01 169.3 38.4Q171.82 33.78 176.37 31.3Q180.91 28.81 186.8 28.81Q192.55 28.81 197.03 31.23Q201.5 33.64 204.02 38.12Q206.54 42.59 206.54 48.55Q206.54 50.26 206.33 52.1ZM194.12 45.36Q194.12 42.23 191.99 40.39Q189.85 38.54 186.66 38.54Q183.61 38.54 181.51 40.32Q179.42 42.09 178.92 45.36Z M235.78 28.81Q240.68 28.81 244.66 31.3Q248.63 33.78 250.94 38.4Q253.25 43.01 253.25 49.12Q253.25 55.23 250.94 59.88Q248.63 64.53 244.66 67.05Q240.68 69.57 235.78 69.57Q231.66 69.57 228.51 67.86Q225.35 66.16 223.57 63.46V87.89H211.43V29.38H223.57V34.99Q225.35 32.22 228.47 30.52Q231.59 28.81 235.78 28.81ZM232.16 39.39Q228.54 39.39 226.02 42.02Q223.5 44.65 223.5 49.19Q223.5 53.73 226.02 56.36Q228.54 58.99 232.16 58.99Q235.78 58.99 238.34 56.33Q240.89 53.66 240.89 49.12Q240.89 44.58 238.37 41.98Q235.85 39.39 232.16 39.39Z M270.28 16.46V69H258.14V16.46Z M318.05 29.38 293.2 87.81H280.14L289.23 67.65L273.11 29.38H286.67L295.83 54.16L304.92 29.38Z" fill="#EAF3EF"/><path d="M389.54 19.16 376.55 69H361.85L353.9 36.2L345.66 69H330.97L318.33 19.16H331.32L338.49 55.44L347.37 19.16H360.72L369.24 55.44L376.48 19.16Z M393.01 18.73Q393.01 15.89 395.04 14.01Q397.06 12.13 400.25 12.13Q403.38 12.13 405.4 14.01Q407.43 15.89 407.43 18.73Q407.43 21.5 405.4 23.38Q403.38 25.26 400.25 25.26Q397.06 25.26 395.04 23.38Q393.01 21.5 393.01 18.73ZM406.29 29.38V69H394.15V29.38Z M411.46 56.01H423.46Q423.68 58.07 425.38 59.34Q427.08 60.62 429.57 60.62Q431.84 60.62 433.08 59.73Q434.33 58.85 434.33 57.43Q434.33 55.72 432.55 54.91Q430.78 54.09 426.8 53.1Q422.54 52.1 419.7 51Q416.86 49.9 414.8 47.52Q412.74 45.14 412.74 41.1Q412.74 37.69 414.62 34.88Q416.5 32.08 420.16 30.45Q423.82 28.81 428.86 28.81Q436.31 28.81 440.61 32.51Q444.9 36.2 445.54 42.3H434.33Q434.04 40.25 432.51 39.04Q430.99 37.83 428.5 37.83Q426.37 37.83 425.24 38.65Q424.1 39.46 424.1 40.88Q424.1 42.59 425.91 43.44Q427.72 44.29 431.56 45.14Q435.96 46.28 438.73 47.38Q441.5 48.48 443.59 50.93Q445.69 53.38 445.76 57.5Q445.76 60.98 443.8 63.71Q441.85 66.44 438.19 68.01Q434.54 69.57 429.71 69.57Q424.53 69.57 420.48 67.79Q416.43 66.02 414.09 62.93Q411.75 59.84 411.46 56.01Z M488.84 52.1H461.37Q461.65 55.79 463.75 57.75Q465.84 59.7 468.89 59.7Q473.44 59.7 475.21 55.87H488.13Q487.14 59.77 484.55 62.89Q481.96 66.02 478.05 67.79Q474.15 69.57 469.32 69.57Q463.5 69.57 458.95 67.08Q454.41 64.6 451.85 59.98Q449.3 55.37 449.3 49.19Q449.3 43.01 451.82 38.4Q454.34 33.78 458.88 31.3Q463.43 28.81 469.32 28.81Q475.07 28.81 479.54 31.23Q484.02 33.64 486.54 38.12Q489.06 42.59 489.06 48.55Q489.06 50.26 488.84 52.1ZM476.63 45.36Q476.63 42.23 474.5 40.39Q472.37 38.54 469.18 38.54Q466.12 38.54 464.03 40.32Q461.94 42.09 461.44 45.36Z" fill="#2FB58F"/></svg></span></a>
     <nav>
       <a href="#how">How it works</a>
       <a href="#assistant">Owner assistant</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Get a free demo</a>
+      <a class="btn" href="https://wa.me/916380649492?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Get a free demo</a>
     </nav>
   </div>
 </header>
@@ -243,7 +289,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       <h1>Every customer message answered, even at 11 pm.</h1>
       <p class="lead">ReplyWise is an AI receptionist that works wherever your customers reach you: WhatsApp, Instagram, your website and phone calls. It answers questions, books appointments and follows up with people who went quiet, in English and தமிழ்.</p>
       <div class="cta">
-        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20free%20pilot" target="_blank" rel="noopener">Start a 2-week free pilot</a>
+        <a class="btn" href="https://wa.me/916380649492?text=Hi%2C%20I%27d%20like%20a%20free%20pilot" target="_blank" rel="noopener">Start a 2-week free pilot</a>
         <a class="btn alt" href="#how">See how it works</a>
       </div>
       <div class="chips channels" style="margin-top:22px" aria-label="Channels we cover"><span>WhatsApp</span><span>Instagram DMs</span><span>Website chat</span><span>Phone calls</span></div>
@@ -270,6 +316,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <div><strong>You stay in charge</strong><span>complaints and tricky questions go straight to you</span></div>
   </div>
 </div>
+
+<div class="ticker" aria-label="Businesses we help"><div><span>Dental clinics</span><span>Salons and spas</span><span>Coaching centres</span><span>Real estate agents</span><span>Repair shops</span><span>Gyms and studios</span><span>Restaurants</span><span>Pharmacies</span><span aria-hidden="true">Dental clinics</span><span aria-hidden="true">Salons and spas</span><span aria-hidden="true">Coaching centres</span><span aria-hidden="true">Real estate agents</span><span aria-hidden="true">Repair shops</span><span aria-hidden="true">Gyms and studios</span><span aria-hidden="true">Restaurants</span><span aria-hidden="true">Pharmacies</span></div></div>
 
 <section id="how">
   <div class="wrap">
@@ -317,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
       </ul>
       <div class="ap">
         <div><div class="price" style="margin:0">₹3,500 <small>/ month</small></div><div class="setup" style="margin:0">₹7,500 one-time setup. Add it to any ReplyWise plan for ₹2,500 a month.</div></div>
-        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=I%27d%20like%20to%20buy%20Wise%20Assistant" target="_blank" rel="noopener">Get Wise Assistant</a>
+        <a class="btn" href="https://wa.me/916380649492?text=I%27d%20like%20to%20buy%20Wise%20Assistant" target="_blank" rel="noopener">Get Wise Assistant</a>
       </div>
     </div>
     <div class="cmds" role="img" aria-label="Example voice commands and replies from Wise Assistant">
@@ -339,7 +387,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <p>See it work with your real customers before you pay anything. If it doesn’t bring you enough enquiries and bookings, stop and owe nothing.</p>
         <ul><li>No setup fee</li><li>No card needed</li><li>Up to 200 conversations</li><li>One channel of your choice</li></ul>
       </div>
-      <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20the%2014-day%20free%20trial" target="_blank" rel="noopener">Start my free trial</a>
+      <a class="btn" href="https://wa.me/916380649492?text=Hi%2C%20I%27d%20like%20the%2014-day%20free%20trial" target="_blank" rel="noopener">Start my free trial</a>
     </div>
     <div class="plans">
       <div class="plan">
@@ -347,7 +395,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div class="price">₹2,000 <small>/ month</small></div>
         <div class="setup">₹5,000 one-time setup</div>
         <ul><li>Answers FAQs on one channel (WhatsApp or Instagram)</li><li>Up to 500 conversations a month</li><li>One language</li><li>Monthly report</li></ul>
-        <a class="btn alt" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Starter%20plan" target="_blank" rel="noopener">Choose Starter</a>
+        <a class="btn alt" href="https://wa.me/916380649492?text=I%27m%20interested%20in%20the%20Starter%20plan" target="_blank" rel="noopener">Choose Starter</a>
       </div>
       <div class="plan pick">
         <span class="badge">Most popular</span>
@@ -355,14 +403,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
         <div class="price">₹4,500 <small>/ month</small></div>
         <div class="setup">₹10,000 one-time setup</div>
         <ul><li>Everything in Starter</li><li>Appointment booking and reminders</li><li>Follow-ups for unanswered enquiries</li><li>WhatsApp plus Instagram DMs</li><li>Up to 2,000 conversations a month</li><li>English plus தமிழ் or Hindi</li><li>Weekly report</li></ul>
-        <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Growth%20plan" target="_blank" rel="noopener">Choose Growth</a>
+        <a class="btn" href="https://wa.me/916380649492?text=I%27m%20interested%20in%20the%20Growth%20plan" target="_blank" rel="noopener">Choose Growth</a>
       </div>
       <div class="plan">
         <h3>Pro</h3>
         <div class="price">₹8,000 <small>/ month</small></div>
         <div class="setup">₹15,000 one-time setup</div>
         <ul><li>Everything in Growth</li><li>All channels: WhatsApp, Instagram, website chat and AI phone calls</li><li>Multiple branches or staff</li><li>Unlimited conversations</li><li>Monthly strategy call</li></ul>
-        <a class="btn alt" href="https://wa.me/91XXXXXXXXXX?text=I%27m%20interested%20in%20the%20Pro%20plan" target="_blank" rel="noopener">Choose Pro</a>
+        <a class="btn alt" href="https://wa.me/916380649492?text=I%27m%20interested%20in%20the%20Pro%20plan" target="_blank" rel="noopener">Choose Pro</a>
       </div>
     </div>
     <p class="note">WhatsApp’s own message charges, if any, are billed at cost. Prices exclude GST.</p>
@@ -388,15 +436,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   <div class="wrap">
     <h2>Find out how many enquiries you’re missing</h2>
     <p>Message us on WhatsApp. We’ll build a demo assistant with your business details, free, on the channel your customers use most.</p>
-    <a class="btn" href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+    <a class="btn" href="https://wa.me/916380649492?text=Hi%2C%20I%27d%20like%20a%20demo%20of%20ReplyWise" target="_blank" rel="noopener">Chat with us on WhatsApp</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 ReplyWise. Tamil Nadu, India.</span>
-    <span>hello@replywise.example</span>
+    <span class="foot-brand"><span class="logo sm"><span class="lg-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 98" role="img" aria-label="ReplyWise"><rect x="4.00" y="5.00" width="92.00" height="76.00" rx="24.00" fill="#0F5C4F"/><polygon points="20.00,69.00 12.00,97.00 48.00,77.00" fill="#0F5C4F"/><rect x="22.00" y="34.00" width="8.00" height="18.00" rx="4.00" fill="#FFFFFF"/><rect x="34.00" y="26.00" width="8.00" height="34.00" rx="4.00" fill="#FFFFFF"/><rect x="46.00" y="18.00" width="8.00" height="50.00" rx="4.00" fill="#FFFFFF"/><rect x="58.00" y="28.00" width="8.00" height="30.00" rx="4.00" fill="#FFFFFF"/><rect x="70.00" y="36.00" width="8.00" height="14.00" rx="4.00" fill="#FFFFFF"/><circle cx="90.00" cy="11.00" r="11.00" fill="#F2B33D"/><path d="M149.82 69 139.45 50.19H136.54V69H124.4V19.16H144.78Q150.67 19.16 154.83 21.22Q158.98 23.28 161.04 26.86Q163.1 30.45 163.1 34.85Q163.1 39.82 160.29 43.72Q157.49 47.63 152.02 49.26L163.52 69ZM136.54 41.59H144.07Q147.41 41.59 149.07 39.96Q150.74 38.33 150.74 35.35Q150.74 32.51 149.07 30.87Q147.41 29.24 144.07 29.24H136.54Z M206.33 52.1H178.85Q179.13 55.79 181.23 57.75Q183.32 59.7 186.38 59.7Q190.92 59.7 192.69 55.87H205.62Q204.62 59.77 202.03 62.89Q199.44 66.02 195.53 67.79Q191.63 69.57 186.8 69.57Q180.98 69.57 176.44 67.08Q171.89 64.6 169.34 59.98Q166.78 55.37 166.78 49.19Q166.78 43.01 169.3 38.4Q171.82 33.78 176.37 31.3Q180.91 28.81 186.8 28.81Q192.55 28.81 197.03 31.23Q201.5 33.64 204.02 38.12Q206.54 42.59 206.54 48.55Q206.54 50.26 206.33 52.1ZM194.12 45.36Q194.12 42.23 191.99 40.39Q189.85 38.54 186.66 38.54Q183.61 38.54 181.51 40.32Q179.42 42.09 178.92 45.36Z M235.78 28.81Q240.68 28.81 244.66 31.3Q248.63 33.78 250.94 38.4Q253.25 43.01 253.25 49.12Q253.25 55.23 250.94 59.88Q248.63 64.53 244.66 67.05Q240.68 69.57 235.78 69.57Q231.66 69.57 228.51 67.86Q225.35 66.16 223.57 63.46V87.89H211.43V29.38H223.57V34.99Q225.35 32.22 228.47 30.52Q231.59 28.81 235.78 28.81ZM232.16 39.39Q228.54 39.39 226.02 42.02Q223.5 44.65 223.5 49.19Q223.5 53.73 226.02 56.36Q228.54 58.99 232.16 58.99Q235.78 58.99 238.34 56.33Q240.89 53.66 240.89 49.12Q240.89 44.58 238.37 41.98Q235.85 39.39 232.16 39.39Z M270.28 16.46V69H258.14V16.46Z M318.05 29.38 293.2 87.81H280.14L289.23 67.65L273.11 29.38H286.67L295.83 54.16L304.92 29.38Z" fill="#12302D"/><path d="M389.54 19.16 376.55 69H361.85L353.9 36.2L345.66 69H330.97L318.33 19.16H331.32L338.49 55.44L347.37 19.16H360.72L369.24 55.44L376.48 19.16Z M393.01 18.73Q393.01 15.89 395.04 14.01Q397.06 12.13 400.25 12.13Q403.38 12.13 405.4 14.01Q407.43 15.89 407.43 18.73Q407.43 21.5 405.4 23.38Q403.38 25.26 400.25 25.26Q397.06 25.26 395.04 23.38Q393.01 21.5 393.01 18.73ZM406.29 29.38V69H394.15V29.38Z M411.46 56.01H423.46Q423.68 58.07 425.38 59.34Q427.08 60.62 429.57 60.62Q431.84 60.62 433.08 59.73Q434.33 58.85 434.33 57.43Q434.33 55.72 432.55 54.91Q430.78 54.09 426.8 53.1Q422.54 52.1 419.7 51Q416.86 49.9 414.8 47.52Q412.74 45.14 412.74 41.1Q412.74 37.69 414.62 34.88Q416.5 32.08 420.16 30.45Q423.82 28.81 428.86 28.81Q436.31 28.81 440.61 32.51Q444.9 36.2 445.54 42.3H434.33Q434.04 40.25 432.51 39.04Q430.99 37.83 428.5 37.83Q426.37 37.83 425.24 38.65Q424.1 39.46 424.1 40.88Q424.1 42.59 425.91 43.44Q427.72 44.29 431.56 45.14Q435.96 46.28 438.73 47.38Q441.5 48.48 443.59 50.93Q445.69 53.38 445.76 57.5Q445.76 60.98 443.8 63.71Q441.85 66.44 438.19 68.01Q434.54 69.57 429.71 69.57Q424.53 69.57 420.48 67.79Q416.43 66.02 414.09 62.93Q411.75 59.84 411.46 56.01Z M488.84 52.1H461.37Q461.65 55.79 463.75 57.75Q465.84 59.7 468.89 59.7Q473.44 59.7 475.21 55.87H488.13Q487.14 59.77 484.55 62.89Q481.96 66.02 478.05 67.79Q474.15 69.57 469.32 69.57Q463.5 69.57 458.95 67.08Q454.41 64.6 451.85 59.98Q449.3 55.37 449.3 49.19Q449.3 43.01 451.82 38.4Q454.34 33.78 458.88 31.3Q463.43 28.81 469.32 28.81Q475.07 28.81 479.54 31.23Q484.02 33.64 486.54 38.12Q489.06 42.59 489.06 48.55Q489.06 50.26 488.84 52.1ZM476.63 45.36Q476.63 42.23 474.5 40.39Q472.37 38.54 469.18 38.54Q466.12 38.54 464.03 40.32Q461.94 42.09 461.44 45.36Z" fill="#0F5C4F"/></svg></span><span class="lg-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 98" role="img" aria-label="ReplyWise"><rect x="4.00" y="5.00" width="92.00" height="76.00" rx="24.00" fill="#2FB58F"/><polygon points="20.00,69.00 12.00,97.00 48.00,77.00" fill="#2FB58F"/><rect x="22.00" y="34.00" width="8.00" height="18.00" rx="4.00" fill="#0D1B19"/><rect x="34.00" y="26.00" width="8.00" height="34.00" rx="4.00" fill="#0D1B19"/><rect x="46.00" y="18.00" width="8.00" height="50.00" rx="4.00" fill="#0D1B19"/><rect x="58.00" y="28.00" width="8.00" height="30.00" rx="4.00" fill="#0D1B19"/><rect x="70.00" y="36.00" width="8.00" height="14.00" rx="4.00" fill="#0D1B19"/><circle cx="90.00" cy="11.00" r="11.00" fill="#F2B33D"/><path d="M149.82 69 139.45 50.19H136.54V69H124.4V19.16H144.78Q150.67 19.16 154.83 21.22Q158.98 23.28 161.04 26.86Q163.1 30.45 163.1 34.85Q163.1 39.82 160.29 43.72Q157.49 47.63 152.02 49.26L163.52 69ZM136.54 41.59H144.07Q147.41 41.59 149.07 39.96Q150.74 38.33 150.74 35.35Q150.74 32.51 149.07 30.87Q147.41 29.24 144.07 29.24H136.54Z M206.33 52.1H178.85Q179.13 55.79 181.23 57.75Q183.32 59.7 186.38 59.7Q190.92 59.7 192.69 55.87H205.62Q204.62 59.77 202.03 62.89Q199.44 66.02 195.53 67.79Q191.63 69.57 186.8 69.57Q180.98 69.57 176.44 67.08Q171.89 64.6 169.34 59.98Q166.78 55.37 166.78 49.19Q166.78 43.01 169.3 38.4Q171.82 33.78 176.37 31.3Q180.91 28.81 186.8 28.81Q192.55 28.81 197.03 31.23Q201.5 33.64 204.02 38.12Q206.54 42.59 206.54 48.55Q206.54 50.26 206.33 52.1ZM194.12 45.36Q194.12 42.23 191.99 40.39Q189.85 38.54 186.66 38.54Q183.61 38.54 181.51 40.32Q179.42 42.09 178.92 45.36Z M235.78 28.81Q240.68 28.81 244.66 31.3Q248.63 33.78 250.94 38.4Q253.25 43.01 253.25 49.12Q253.25 55.23 250.94 59.88Q248.63 64.53 244.66 67.05Q240.68 69.57 235.78 69.57Q231.66 69.57 228.51 67.86Q225.35 66.16 223.57 63.46V87.89H211.43V29.38H223.57V34.99Q225.35 32.22 228.47 30.52Q231.59 28.81 235.78 28.81ZM232.16 39.39Q228.54 39.39 226.02 42.02Q223.5 44.65 223.5 49.19Q223.5 53.73 226.02 56.36Q228.54 58.99 232.16 58.99Q235.78 58.99 238.34 56.33Q240.89 53.66 240.89 49.12Q240.89 44.58 238.37 41.98Q235.85 39.39 232.16 39.39Z M270.28 16.46V69H258.14V16.46Z M318.05 29.38 293.2 87.81H280.14L289.23 67.65L273.11 29.38H286.67L295.83 54.16L304.92 29.38Z" fill="#EAF3EF"/><path d="M389.54 19.16 376.55 69H361.85L353.9 36.2L345.66 69H330.97L318.33 19.16H331.32L338.49 55.44L347.37 19.16H360.72L369.24 55.44L376.48 19.16Z M393.01 18.73Q393.01 15.89 395.04 14.01Q397.06 12.13 400.25 12.13Q403.38 12.13 405.4 14.01Q407.43 15.89 407.43 18.73Q407.43 21.5 405.4 23.38Q403.38 25.26 400.25 25.26Q397.06 25.26 395.04 23.38Q393.01 21.5 393.01 18.73ZM406.29 29.38V69H394.15V29.38Z M411.46 56.01H423.46Q423.68 58.07 425.38 59.34Q427.08 60.62 429.57 60.62Q431.84 60.62 433.08 59.73Q434.33 58.85 434.33 57.43Q434.33 55.72 432.55 54.91Q430.78 54.09 426.8 53.1Q422.54 52.1 419.7 51Q416.86 49.9 414.8 47.52Q412.74 45.14 412.74 41.1Q412.74 37.69 414.62 34.88Q416.5 32.08 420.16 30.45Q423.82 28.81 428.86 28.81Q436.31 28.81 440.61 32.51Q444.9 36.2 445.54 42.3H434.33Q434.04 40.25 432.51 39.04Q430.99 37.83 428.5 37.83Q426.37 37.83 425.24 38.65Q424.1 39.46 424.1 40.88Q424.1 42.59 425.91 43.44Q427.72 44.29 431.56 45.14Q435.96 46.28 438.73 47.38Q441.5 48.48 443.59 50.93Q445.69 53.38 445.76 57.5Q445.76 60.98 443.8 63.71Q441.85 66.44 438.19 68.01Q434.54 69.57 429.71 69.57Q424.53 69.57 420.48 67.79Q416.43 66.02 414.09 62.93Q411.75 59.84 411.46 56.01Z M488.84 52.1H461.37Q461.65 55.79 463.75 57.75Q465.84 59.7 468.89 59.7Q473.44 59.7 475.21 55.87H488.13Q487.14 59.77 484.55 62.89Q481.96 66.02 478.05 67.79Q474.15 69.57 469.32 69.57Q463.5 69.57 458.95 67.08Q454.41 64.6 451.85 59.98Q449.3 55.37 449.3 49.19Q449.3 43.01 451.82 38.4Q454.34 33.78 458.88 31.3Q463.43 28.81 469.32 28.81Q475.07 28.81 479.54 31.23Q484.02 33.64 486.54 38.12Q489.06 42.59 489.06 48.55Q489.06 50.26 488.84 52.1ZM476.63 45.36Q476.63 42.23 474.5 40.39Q472.37 38.54 469.18 38.54Q466.12 38.54 464.03 40.32Q461.94 42.09 461.44 45.36Z" fill="#2FB58F"/></svg></span></span><span>© 2026 ReplyWise. Tamil Nadu, India.</span></span>
+    <a id="mail" href="https://wa.me/916380649492">WhatsApp: +91 63806 49492</a>
   </div>
 </footer>
 <script>
@@ -454,7 +502,7 @@ if('IntersectionObserver' in window&&!reduce){var co=new IntersectionObserver(fu
 </script>
 <button class="jv-fab" id="jvOpen" aria-label="Open the Wise assistant" aria-expanded="false"><span class="orb"></span></button>
 <div class="jv" id="jv" data-state="idle" role="dialog" aria-label="Wise, the ReplyWise assistant" hidden>
-  <div class="jv-h"><span class="orb"></span><div><b>Wise</b><small id="jvState">Online</small></div><button id="jvSnd" aria-label="Turn voice replies off" title="Voice replies">🔊</button><button id="jvX" aria-label="Close">✕</button></div>
+  <div class="jv-h"><span class="orb"></span><div><b>Wise</b><small id="jvState">Online</small></div><button id="jvLang" aria-label="Voice language" title="Voice language: English or Tamil" style="font-size:13px;font-weight:600">EN</button><button id="jvVoice" aria-label="Change voice" title="Change voice" style="font-size:16px">🎙</button><button id="jvSnd" aria-label="Turn voice replies off" title="Voice replies">🔊</button><button id="jvX" aria-label="Close">✕</button></div>
   <div class="jv-log" id="jvLog" aria-live="polite"></div>
   <div class="jv-q"><button>What does it cost?</button><button>How does the free trial work?</button><button>Which channels do you cover?</button></div>
   <div class="jv-f"><input id="jvIn" type="text" placeholder="Ask me anything or tap the mic" aria-label="Message" autocomplete="off"><button id="jvMic" aria-label="Speak to Wise" title="Speak">🎤</button><button id="jvGo" aria-label="Send">➤</button></div>
@@ -462,29 +510,96 @@ if('IntersectionObserver' in window&&!reduce){var co=new IntersectionObserver(fu
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var fab=$('jvOpen'),box=$('jv'),log=$('jvLog'),inp=$('jvIn'),mic=$('jvMic'),snd=$('jvSnd'),st=$('jvState');
-var speakOn=true,busy=false,hist=[],sample=null,dict=null,ready=false;
-var KB='You are Wise, the friendly voice assistant on the ReplyWise website. ReplyWise sells an AI receptionist for local businesses in India (clinics, salons, coaching centres, real estate agents, repair shops, gyms). It answers customer messages and calls on WhatsApp, Instagram DMs, website chat and phone calls, books appointments, sends reminders and follows up on unanswered enquiries, in English, Tamil, Tanglish and Hindi. Complaints and complex requests are handed to the owner. Setup takes about a week. Free trial: 14 days, no setup fee, no card, up to 200 conversations, one channel. Plans: Starter ₹2,000 per month plus ₹5,000 setup (one channel, 500 conversations); Growth ₹4,500 per month plus ₹10,000 setup (WhatsApp and Instagram, booking, reminders, follow-ups, 2,000 conversations, weekly report); Pro ₹8,000 per month plus ₹15,000 setup (all channels including AI phone calls, multiple branches, unlimited conversations, monthly strategy call). Prices exclude GST. Wise Assistant is a separate paid service: a private AI assistant for the business owner that works through WhatsApp voice notes or text, sends a morning briefing, reminds and follows up with customers, gives reports on demand and drafts offers, posts and quotations. It costs ₹3,500 per month plus ₹7,500 setup, or ₹2,500 per month as an add-on to any ReplyWise plan. Rules: answer in under 60 words, plain text with no markdown, reply in the customer\'s language (English, Tamil or Tanglish), never invent facts, and if unsure tell them to message the team on WhatsApp. If they want a demo or trial, point them to the Start my free trial button.';
+var ENDPOINT='/api/wise';
+var box=$('jv'),fab=$('jvOpen'),log=$('jvLog'),inp=$('jvIn'),mic=$('jvMic'),snd=$('jvSnd'),lang=$('jvLang'),st=$('jvState');
+var speakOn=true,busy=false,hist=[],voiceLang='en-IN',rec=null,listening=false;
 var local=[[/free|trial|pilot/i,'You can try ReplyWise free for 14 days: no setup fee, no card, up to 200 conversations on one channel. Tap Start my free trial on this page.'],[/price|cost|plan|fee|rate|rs|₹/i,'Starter is ₹2,000 a month, Growth ₹4,500 and Pro ₹8,000, plus a one-time setup fee of ₹5,000, ₹10,000 or ₹15,000. Prices exclude GST.'],[/channel|instagram|whatsapp|call|website|phone/i,'We cover WhatsApp, Instagram DMs, website chat and phone calls. You can start with one and add more later.'],[/language|tamil|hindi|english/i,'The assistant replies in English, தமிழ், Tanglish and Hindi.']];
 function setState(s,t){box.dataset.state=s;st.textContent=t}
 function add(role,text){var d=document.createElement('div');d.className='jv-m '+role;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function speak(t){if(!speakOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-IN';u.onstart=function(){setState('speaking','Speaking')};u.onend=function(){setState('idle','Online')};speechSynthesis.speak(u)}catch(e){}}
+var voices=[],chosen=null;
+function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function curLang(){return typeof voiceLang!=='undefined'?voiceLang:'en-IN'}
+function norm(l){return (l||'').toLowerCase().replace('_','-')}
+function score(v,lang){var s=0,n=v.name.toLowerCase();
+  if(norm(v.lang)===norm(lang))s+=4;
+  if(/natural|neural|online|enhanced|premium/.test(n))s+=10;
+  if(/google/.test(n))s+=6;
+  if(/microsoft/.test(n))s+=5;
+  if(/heera|neerja|veena|lekha|pallavi|aditi|raveena|priya|kajal|swara|sapna|aarti|female/.test(n))s+=3;
+  if(/samantha|karen|moira|tessa|serena|zira|jenny|aria/.test(n))s+=2;
+  if(v.localService===false)s+=1;
+  return s}
+function voicesFor(lang){var b=norm(lang).slice(0,2);return voices.filter(function(v){return norm(v.lang).indexOf(b)===0}).sort(function(a,c){return score(c,lang)-score(a,lang)})}
+function pickVoice(lang){var l=voicesFor(lang);if(chosen&&l.indexOf(chosen)>-1)return chosen;return l[0]||null}
+function clean(t){return t.replace(/₹\s?([\d,]+)/g,'$1 rupees').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/[*_#`]/g,'').replace(/\s+/g,' ').trim()}
+function speak(t){if(!speakOn||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var lang=curLang(),parts=clean(t).match(/[^.!?]+[.!?]*/g)||[],v=pickVoice(lang);
+  parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());if(v){u.voice=v;u.lang=v.lang}else{u.lang=lang}u.rate=.96;u.pitch=1.04;
+    if(i===0)u.onstart=function(){setState('speaking','Speaking')};
+    if(i===parts.length-1){u.onend=function(){setState('idle','Online')};u.onerror=u.onend}
+    speechSynthesis.speak(u)})}catch(e){}}
+var vb=document.getElementById('jvVoice');
+if(vb){if(!('speechSynthesis' in window))vb.hidden=true;vb.onclick=function(){var l=voicesFor(curLang());if(!l.length)return;var i=l.indexOf(chosen);chosen=l[(i+1)%l.length];speak('Hi, I am Wise. How does this voice sound?');setTimeout(function(){st.textContent=chosen.name.replace(/Microsoft |Google /,'')},50)}}
 function localAnswer(q){for(var i=0;i<local.length;i++)if(local[i][0].test(q))return local[i][1];return 'I can help with pricing, channels, languages and the free trial. For anything else, message us on WhatsApp and the team will reply.'}
-async function ask(q){q=(q||'').trim();if(!q||busy)return;busy=true;inp.value='';add('me',q);hist.push('Customer: '+q);var b=add('bot','…');setState('thinking','Thinking');var ans='';
-  try{if(!sample)throw 0;var r=await sample(KB+'\n\nConversation so far:\n'+hist.slice(-8).join('\n')+'\nWise:',{cache:false,modelTier:'quick',onText:function(o){b.textContent=o.text;log.scrollTop=log.scrollHeight}});ans=(r.text||'').trim()}catch(e){ans=''}
-  if(!ans)ans=localAnswer(q);b.textContent=ans;hist.push('Wise: '+ans);setState('idle','Online');speak(ans);busy=false}
-async function init(){if(ready)return;ready=true;
-  if(window.claude&&window.claude.use){try{sample=await claude.use('sample')}catch(e){}try{dict=await claude.use('dictation')}catch(e){}}
-  if(dict){dict.onPartial(function(o){inp.value=o.text});dict.onFinal(function(o){ask(o.text)});dict.onState(function(o){var on=o.state==='listening';mic.classList.toggle('on',on);if(on)setState('listening','Listening…');else if(!busy)setState('idle','Online')})}else{mic.hidden=true}
+async function ask(q){
+  q=(q||'').trim();if(!q||busy)return;busy=true;inp.value='';
+  add('me',q);hist.push({role:'user',content:q});
+  var b=add('bot','…');setState('thinking','Thinking');var ans='';
+  try{
+    var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},20000);
+    var r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-8)}),signal:ctl.signal});
+    clearTimeout(tm);if(!r.ok)throw 0;
+    var d=await r.json();ans=(d.reply||'').trim();
+  }catch(e){ans=''}
+  if(!ans)ans=localAnswer(q);
+  b.textContent=ans;hist.push({role:'assistant',content:ans});
+  setState('idle','Online');speak(ans);busy=false;log.scrollTop=log.scrollHeight;
 }
-function toggle(open){var show=open===undefined?box.hidden:open;box.hidden=!show;fab.setAttribute('aria-expanded',show);if(show){init();if(!log.children.length)add('bot','Hi, I’m Wise, ReplyWise’s assistant. Ask me about pricing, channels or the free trial. You can type, or tap the mic and talk to me.');inp.focus()}else if('speechSynthesis' in window){speechSynthesis.cancel()}}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  rec=new SR();rec.interimResults=true;rec.continuous=false;
+  rec.onresult=function(e){var t='',fin=false;for(var i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}inp.value=t;if(fin)ask(t)};
+  rec.onstart=function(){listening=true;mic.classList.add('on');setState('listening','Listening…')};
+  rec.onend=function(){listening=false;mic.classList.remove('on');if(!busy)setState('idle','Online')};
+  rec.onerror=function(){};
+}else{mic.hidden=true;lang.hidden=true}
+function toggle(open){
+  var show=open===undefined?box.hidden:open;box.hidden=!show;fab.setAttribute('aria-expanded',show);
+  if(show){if(!log.children.length)add('bot','Hi, I’m Wise, ReplyWise’s assistant. Ask me about pricing, channels or the free trial. You can type, or tap the mic and talk to me.');inp.focus()}
+  else{if('speechSynthesis' in window)speechSynthesis.cancel();if(rec&&listening)rec.stop()}
+}
 fab.onclick=function(){toggle()};$('jvX').onclick=function(){toggle(false)};
 $('jvGo').onclick=function(){ask(inp.value)};
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask(inp.value)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)toggle(false)});
 document.querySelectorAll('.jv-q button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
 snd.onclick=function(){speakOn=!speakOn;snd.textContent=speakOn?'🔊':'🔇';snd.setAttribute('aria-label',speakOn?'Turn voice replies off':'Turn voice replies on');if(!speakOn&&'speechSynthesis' in window)speechSynthesis.cancel()};
-mic.onclick=function(){if(!dict)return;if(mic.classList.contains('on')){dict.stop()}else{if('speechSynthesis' in window)speechSynthesis.cancel();dict.start().catch(function(){})}};
+lang.onclick=function(){voiceLang=voiceLang==='en-IN'?'ta-IN':'en-IN';lang.textContent=voiceLang==='en-IN'?'EN':'தமிழ்';if(rec&&listening)rec.stop()};
+mic.onclick=function(){if(!rec)return;if(listening){rec.stop()}else{if('speechSynthesis' in window)speechSynthesis.cancel();rec.lang=voiceLang;try{rec.start()}catch(e){}}};
+})();
+</script>
+<script>
+(function(){
+var c=window.REPLYWISE||{},n=String(c.whatsapp||'').replace(/\D/g,''),e=c.email||'';
+if(/^\d{11,13}$/.test(n)){
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.setAttribute('href',a.getAttribute('href').replace('916380649492',n))});
+}
+var m=document.getElementById('mail');
+if(m&&e){m.textContent=e;m.setAttribute('href','mailto:'+e)}
+})();
+</script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+var hero=document.querySelector('.hero');
+if(!reduce&&fine&&hero){hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect();hero.style.setProperty('--mx',(e.clientX-r.left)+'px');hero.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+if(!reduce&&fine){document.querySelectorAll('.cta .btn,.trial .btn,.final .btn,.ap .btn').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.25)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
+var fab=document.getElementById('jvOpen');
+if(fab&&!reduce){var tip=document.createElement('div');tip.className='jv-tip';tip.textContent='Hi! Ask Wise anything \ud83d\udc4b';document.body.appendChild(tip);
+setTimeout(function(){if(fab.getAttribute('aria-expanded')!=='true')tip.classList.add('show')},4000);
+setTimeout(function(){tip.classList.remove('show')},12000);
+tip.onclick=function(){tip.classList.remove('show');fab.click()};
+fab.addEventListener('click',function(){tip.classList.remove('show')})}
 })();
 </script>
 </body>
